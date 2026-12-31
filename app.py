@@ -1,6 +1,6 @@
 from flask import Flask, render_template,request,session
 from flask import jsonify, redirect,url_for
-from db import connection,cursor
+from db import connection, cursor, close_db
 from werkzeug.security import generate_password_hash, check_password_hash
 import joblib
 from gemini_helper import get_ai_insights
@@ -14,6 +14,7 @@ load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
+app.teardown_appcontext(close_db)
 
 
 model = joblib.load(
@@ -199,6 +200,8 @@ def ai_coach():
 # Route to handle chat messages sent from the AI Coach page
 @app.route("/chat", methods=["POST"])
 def chat():
+    if "user_id" not in session:
+        return jsonify({"reply": "Please log in first."}), 401
 
     # Get JSON data sent from JavaScript
     data = request.get_json()
@@ -208,6 +211,11 @@ def chat():
 
     # Get latest assessment from database
     assessment = get_latest_assessment(session["user_id"])
+
+    if assessment is None:
+        return jsonify({
+            "reply": "Please complete your assessment first."
+        }), 400
 
     # Student profile from latest assessment
 
@@ -342,6 +350,8 @@ def simulate():
 # this is for generating ai insights and roadmap only if the buttons are clicked so that tokens wont be wasted
 @app.route("/generate_insights", methods=["POST"])
 def generate_insights():
+    if "user_id" not in session:
+        return jsonify({"response": "Please log in first."}), 401
 
     assessment = get_latest_assessment(session["user_id"])
 
@@ -464,6 +474,8 @@ def generate_insights():
 # roadmap works only if button clicked
 @app.route("/generate_roadmap", methods=["POST"])
 def generate_roadmap():
+    if "user_id" not in session:
+        return jsonify({"response": "Please log in first."}), 401
 
     assessment = get_latest_assessment(session["user_id"])
 
@@ -590,6 +602,8 @@ def generate_roadmap():
 # shows res like age etc in terminal
 @app.route("/predict", methods=["POST"])
 def predict():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
 
     
     age = request.form["age"]
