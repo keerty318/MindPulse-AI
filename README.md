@@ -3,6 +3,11 @@
 MindPulse AI is an AI-powered student productivity and wellness prediction system that helps students analyze their academic habits, predict productivity, identify burnout risks, and receive personalized AI-driven guidance. The application combines Machine Learning, Artificial Intelligence, and Web Development to provide a complete student wellness platform.
 
 ---
+## Live Demo
+
+🔗 https://mind-pulse-ai-36o1.vercel.app/
+
+Deployed on Vercel with TiDB Cloud database.
 
 ## Features
 
