@@ -9,6 +9,10 @@ MindPulse AI is an AI-powered student productivity and wellness prediction syste
 
 Deployed on Vercel with TiDB Cloud database.
 
+## 🎥 Project Demonstration
+
+🔗 [Watch MindPulse AI Demo](https://drive.google.com/file/d/1R4ZI4ggnmGk9fgH7dDUjRTcsz_Za1-Zu/view?usp=sharing)
+
 ## Features
 
 - User Registration and Secure Login
